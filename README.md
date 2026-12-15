@@ -1,61 +1,169 @@
-# <Agent ID> · <Agent name>
+# SVC-15 · Courier Shipment Tracking & NDR Resolution Agent
 
-> One line: what this agent does and who it helps.
+An AI-powered logistics agent that helps courier franchise operators track shipments, follow up on failed deliveries, and reduce Return to Origin (RTO) cases.
 
-Built in the **Ziro.digital 20-Day Agent Internship**.
+Built as part of the **Ziro.digital 20-Day Agent Internship**.
 
 ## Who uses it
-<Who the users are and the problem they face today. Full detail in PROBLEM.md.>
+
+This agent is designed for:
+- Courier franchise operators managing daily shipments and delivery operations.
+- D2C businesses handling customer orders and courier deliveries.
+- Logistics operations teams responsible for resolving failed deliveries.
+
+These businesses often face delivery failures because customers are unavailable, phone numbers are unreachable, or delivery addresses are incorrect.
 
 ## What it does
-- <Thing 1>
-- <Thing 2>
-- <Thing 3>
+
+- **Shipment Tracking:** Answers customer questions like "Where is my parcel?" by checking shipment tracking information.
+- **NDR Resolution:** Identifies failed deliveries and follows up with customers to collect new delivery slots or updated address details.
+- **Delivery Reattempt:** Helps arrange another delivery attempt based on customer responses.
+- **Human Approval:** Requires operations team approval for address changes to different pincodes and RTO decisions.
 
 ## How it works
-<Short explanation + the graph diagram from DESIGN.md.>
 
-```
-START -> agent -> (tool call?) -> approval -> tools -> agent -> END
+The agent receives a customer request and understands what action is needed.
+
+It uses tools to retrieve shipment tracking information, identify NDR cases, and request delivery reattempts.
+
+Important actions are paused for human approval before execution.
+
+```text
+START
+  |
+  v
+Customer Request
+  |
+  v
+AI Agent
+  |
+  v
+Identify Required Action
+  |
+  v
+Call Required Tool
+  |
+  v
+Human Approval (if required)
+  |
+  v
+Execute Approved Action
+  |
+  v
+Agent Response
+  |
+  v
+END
 ```
 
 ## Run it
+
+### 1. Create a virtual environment
+
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-cp .env.example .env            # add your model + key (optional: works offline without)
-python scripts/generate_data.py --rows 200
-python -m app.graph             # chat in the terminal
-uvicorn app.api:app --reload    # or run the API on http://localhost:8000
+python -m venv .venv
 ```
 
-## Tests and evals
+### 2. Activate the environment
+
+Windows:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 3. Install dependencies
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### 4. Configure environment variables
+
+Copy `.env.example` to `.env` and configure your preferred LLM provider if required.
+
+The agent also supports offline rule-based operation without an LLM API key.
+
+### 5. Generate sample data
+
+```bash
+python scripts/generate_data.py --rows 200
+```
+
+### 6. Run the agent
+
+```bash
+python -m app.graph
+```
+
+### 7. Run the API
+
+```bash
+uvicorn app.api:app --reload
+```
+
+API address: http://localhost:8000
+
+## Tests and evaluations
+
+Run tests:
+
 ```bash
 pytest -q
-python evals/run_evals.py       # writes evals/report.md
 ```
 
-## Deploy
+Run evaluations:
+
+```bash
+python evals/run_evals.py
+```
+
+## Deployment
+
+Run using Docker:
+
 ```bash
 docker compose up --build
 ```
-Live demo: <link> · Demo video: <link>
 
-## Repo map
-| Path | What | Day |
-|---|---|---|
-| `PROBLEM.md` | Users, pain, user stories | 2 |
-| `DATA_SCHEMA.md` | Tables, fields, sample rows | 3 |
-| `scripts/generate_data.py`, `data/`, `DATA_CARD.md` | Synthetic data | 4 |
-| `DESIGN.md` | Graph diagram, state, tools, approvals | 5 |
-| `app/tools/` + `tests/` | Tools with tests | 6-7 |
-| `app/prompts/`, `app/llm.py` | Prompts and model | 8 |
-| `app/graph.py`, `app/state.py` | The agent graph | 9-11 |
-| `app/api.py` | Channel / API | 12 |
-| `EVALS.md`, `evals/` | Test conversations and pass rate | 14-15 |
-| `Dockerfile`, `docker-compose.yml` | Deploy | 16 |
-| `ADOPTION.md`, `config/client.yaml` | Adoption kit | 17 |
+## Technology Stack
 
-## Rules
-- Never commit `.env`, API keys or real people's data.
-- Risky actions (messages, payments) wait for a human "yes".
+- Python
+- LangChain
+- LangGraph
+- FastAPI
+- Uvicorn
+- Pydantic
+- Git and GitHub
+
+## Repository Structure
+
+| Path | Purpose |
+|---|---|
+| `app/` | Agent application |
+| `config/` | Configuration files |
+| `data/` | Shipment and sample data |
+| `evals/` | Agent evaluations |
+| `scripts/` | Utility scripts |
+| `tests/` | Test cases |
+| `PROBLEM.md` | Problem and user requirements |
+| `DATA_SCHEMA.md` | Data structure |
+| `DATA_CARD.md` | Dataset information |
+| `DESIGN.md` | Agent architecture |
+| `requirements.txt` | Python dependencies |
+| `.env.example` | Environment configuration template |
+
+## Safety Rules
+
+- Never expose API keys or passwords.
+- Never commit `.env` files.
+- Never share customer personal information.
+- Address changes to a different pincode require operations team approval.
+- RTO decisions require human approval.
+- The agent must not execute restricted actions without the required approval.
+
+## Project Goal
+
+The main goal is to reduce delivery failures, minimize unnecessary RTO costs, improve customer communication, and save time for courier operations teams.
+
+**Follow the build as this project develops throughout the Ziro.digital Agent Internship!**
