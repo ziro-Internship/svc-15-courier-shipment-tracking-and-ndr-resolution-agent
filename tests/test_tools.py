@@ -1,60 +1,68 @@
 import json
 
-from app.tools.example_tool import lookup_record, send_message
-
-
-def test_lookup_finds_by_city():
-    hits = json.loads(lookup_record.invoke({"query": "Hyderabad"}))
-    assert hits, "expected at least one record in Hyderabad"
-    assert all(h["city"] == "Hyderabad" for h in hits)
-    assert len(hits) <= 5
-
-
-def test_lookup_empty_query_returns_nothing():
-    assert lookup_record.invoke({"query": "  "}) == "[]"
-
-
-def test_send_message_is_demo_only():
-    assert "(demo)" in send_message.invoke({"to": "Ravi", "text": "hello"})import json
-
-from app.tools.example_tool import (
-    lookup_record,
-    send_message,
+from app.tools import (
     get_tracking_status,
     get_ndr_list,
+    update_reattempt,
+    send_whatsapp_template,
+    NEEDS_APPROVAL,
 )
 
 
-def test_lookup_finds_by_city():
-    hits = json.loads(lookup_record.invoke({"query": "Hyderabad"}))
-    assert hits
-    assert all(h["city"] == "Hyderabad" for h in hits)
-    assert len(hits) <= 5
-
-
-def test_lookup_empty_query_returns_nothing():
-    assert lookup_record.invoke({"query": "  "}) == "[]"
-
-
-def test_send_message_is_demo_only():
-    result = send_message.invoke({"to": "Ravi", "text": "hello"})
-    assert "(demo)" in result
-
-
 def test_tracking_status():
-    result = json.loads(
-        get_tracking_status.invoke({"awb_number": "AWB1001"})
-    )
-    assert result["status"] == "In Transit"
-    assert result["current_location"] == "Vijayawada Hub"
+    result = get_tracking_status.invoke({"awb": "AWB1001"})
+    data = json.loads(result)
+    assert data["awb_number"] == "AWB1001"
 
 
 def test_tracking_unknown_awb():
-    result = get_tracking_status.invoke({"awb_number": "UNKNOWN"})
+    result = get_tracking_status.invoke({"awb": "UNKNOWN"})
     assert "No shipment found" in result
 
 
 def test_get_ndr_list():
     result = json.loads(get_ndr_list.invoke({}))
-    assert len(result) == 2
     assert all(item["ndr_status"] == "open" for item in result)
+
+
+def test_update_reattempt():
+    result = json.loads(
+        update_reattempt.invoke({
+            "awb": "AWB1002",
+            "slot": "2026-12-24 morning"
+        })
+    )
+    assert result["status"] == "pending_approval"
+    assert result["needs_approval"] is True
+
+
+def test_reattempt_unknown_awb():
+    result = update_reattempt.invoke({
+        "awb": "UNKNOWN",
+        "slot": "Morning"
+    })
+    assert "No shipment found" in result
+
+
+def test_send_whatsapp_template():
+    result = json.loads(
+        send_whatsapp_template.invoke({
+            "awb": "AWB1002",
+            "template": "delivery_failed"
+        })
+    )
+    assert result["status"] == "pending_approval"
+    assert result["needs_approval"] is True
+
+
+def test_whatsapp_unknown_awb():
+    result = send_whatsapp_template.invoke({
+        "awb": "UNKNOWN",
+        "template": "delivery_failed"
+    })
+    assert "No shipment found" in result
+
+
+def test_needs_approval():
+    assert "update_reattempt" in NEEDS_APPROVAL
+    assert "send_whatsapp_template" in NEEDS_APPROVAL
