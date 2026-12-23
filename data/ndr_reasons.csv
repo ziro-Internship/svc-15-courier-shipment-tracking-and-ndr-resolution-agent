@@ -1,0 +1,6 @@
+reason_code,reason,description,recommended_action
+NDR01,Customer unavailable,Customer was not available at delivery,Contact customer and request a convenient reattempt slot
+NDR02,Address incomplete,Delivery address is incomplete or unclear,Contact customer and request address clarification
+NDR03,Customer refused,Customer declined to accept the shipment,Confirm refusal reason before further action
+NDR04,Premises closed,Delivery location was closed during delivery,Ask customer for a suitable delivery time
+NDR05,Phone unreachable,Delivery agent could not contact the customer,Request an alternate contact time

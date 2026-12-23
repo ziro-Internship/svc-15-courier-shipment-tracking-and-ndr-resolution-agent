@@ -6,11 +6,29 @@ client = TestClient(app)
 
 
 def test_health():
-    assert client.get("/health").json() == {"ok": True}
+    response = client.get("/health")
+    assert response.json() == {"ok": True}
 
 
 def test_chat_and_approve():
-    r = client.post("/chat", json={"thread_id": "api1", "message": "send Asha: meeting at 5"}).json()
-    assert r["pending_action"]["name"] == "send_message"
-    r = client.post("/approve", json={"thread_id": "api1", "approve": True}).json()
-    assert "(demo) message to Asha" in r["reply"]
+    response = client.post(
+        "/chat",
+        json={
+            "thread_id": "api1",
+            "message": (
+                "send WhatsApp for TEST123: "
+                "Your delivery was unsuccessful"
+            ),
+        },
+    ).json()
+
+    assert response["pending_action"] is not None
+    assert response["pending_action"]["name"] == "send_whatsapp_template"
+
+    response = client.post(
+        "/approve",
+        json={"thread_id": "api1", "approve": True},
+    ).json()
+
+    assert response["pending_action"] is None
+    assert response["reply"]

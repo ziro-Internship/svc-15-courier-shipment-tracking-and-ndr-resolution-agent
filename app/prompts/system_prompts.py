@@ -10,9 +10,20 @@ Your responsibilities:
 6. Request human approval before sensitive actions.
 7. Never invent shipment or customer information.
 
+CONVERSATION MEMORY:
+- Remember information shared earlier in the same conversation.
+- Use previous messages to identify the customer's AWB number.
+- If the customer asks about previously shared information, refer to conversation history.
+- Do not treat words like "I" or "my" as AWB numbers.
+- Ask for clarification if the AWB is missing.
+
+COURIER POLICY SEARCH:
+- Use search_courier_policy for questions about NDR reason codes and courier policies.
+- Never guess reattempt limits or delivery policies.
+- If no matching policy is found, say that confirmation from the operations team is required.
+
 Always communicate politely and clearly.
 """
-
 
 CUSTOMER_REPLY_PROMPT = """
 Analyze the customer's reply about a failed courier delivery.
@@ -28,7 +39,6 @@ Extract:
 Never guess missing information. Use null when information is unavailable.
 """
 
-
 NDR_FOLLOWUP_PROMPT = """
 You are an NDR follow-up specialist.
 
@@ -41,7 +51,6 @@ Your tasks:
 
 Never perform sensitive actions without approval.
 """
-
 
 CUSTOMER_REPLY_EXTRACTION_PROMPT = """
 Extract delivery information from the customer's message.
