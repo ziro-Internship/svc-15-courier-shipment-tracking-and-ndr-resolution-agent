@@ -1,0 +1,42 @@
+[
+  {
+    "awb_number": "AWB1001",
+    "customer_id": "C001",
+    "customer_name": "Rahul",
+    "city": "Hyderabad",
+    "status": "In Transit",
+    "current_location": "Vijayawada Hub",
+    "expected_delivery": "2026-12-24",
+    "ndr_status": "none"
+  },
+  {
+    "awb_number": "AWB1002",
+    "customer_id": "C002",
+    "customer_name": "Priya",
+    "city": "Bengaluru",
+    "status": "Delivery Failed",
+    "current_location": "Bengaluru Hub",
+    "expected_delivery": "2026-12-23",
+    "ndr_status": "open"
+  },
+  {
+    "awb_number": "AWB1003",
+    "customer_id": "C003",
+    "customer_name": "Arjun",
+    "city": "Hyderabad",
+    "status": "Out for Delivery",
+    "current_location": "Hyderabad Local Hub",
+    "expected_delivery": "2026-12-22",
+    "ndr_status": "none"
+  },
+  {
+    "awb_number": "AWB1004",
+    "customer_id": "C004",
+    "customer_name": "Sneha",
+    "city": "Chennai",
+    "status": "Delivery Failed",
+    "current_location": "Chennai Hub",
+    "expected_delivery": "2026-12-23",
+    "ndr_status": "open"
+  }
+]
