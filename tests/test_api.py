@@ -32,3 +32,19 @@ def test_chat_and_approve():
 
     assert response["pending_action"] is None
     assert response["reply"]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
