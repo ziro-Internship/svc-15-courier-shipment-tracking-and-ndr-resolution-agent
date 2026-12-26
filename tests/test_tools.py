@@ -66,3 +66,27 @@ def test_whatsapp_unknown_awb():
 def test_needs_approval():
     assert "update_reattempt" in NEEDS_APPROVAL
     assert "send_whatsapp_template" in NEEDS_APPROVAL
+def test_tracking_invalid_awb():
+    result = get_tracking_status.invoke({"awb": "123"})
+    assert "Invalid AWB" in result
+
+
+def test_tracking_special_characters():
+    result = get_tracking_status.invoke({"awb": "AWB@#$123"})
+    assert "Invalid AWB" in result
+
+
+def test_reattempt_invalid_awb():
+    result = update_reattempt.invoke({
+        "awb": "123",
+        "slot": "2026-12-27 morning"
+    })
+    assert "Invalid AWB" in result
+
+
+def test_reattempt_special_characters():
+    result = update_reattempt.invoke({
+        "awb": "AWB@@@123",
+        "slot": "2026-12-27 morning"
+    })
+    assert "Invalid AWB" in result
